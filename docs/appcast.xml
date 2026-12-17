@@ -3,6 +3,22 @@
     <channel>
         <title>Barycenter</title>
         <item>
+            <title>0.9.1</title>
+            <pubDate>Thu, 17 Dec 2026 16:28:09 +0100</pubDate>
+            <sparkle:version>22</sparkle:version>
+            <sparkle:shortVersionString>0.9.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/jojacobsen/barycenter-ide/releases/download/appcast/Barycenter-0.9.1.dmg" length="3419754" type="application/octet-stream" sparkle:edSignature="adaK9piY8i93gr5spwFhUaeXI4+Erq7EfH4Vce9Qaep8s6LM2Q1V5zZyJ+5MWeQfxSWHj9tdIu7xaXCxF+oFCA=="/>
+            <sparkle:deltas>
+                <enclosure url="https://github.com/jojacobsen/barycenter-ide/releases/download/appcast/Barycenter22-21.delta" sparkle:deltaFrom="21" length="921906" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="U/UcrJEyIJeZyqjgbbWzGsVSbV/9bHM8ime8M3lwPyGgz1nrL0KlOydd08olE0kBmkhB0rH0hanBV1mh9CkJDA=="/>
+                <enclosure url="https://github.com/jojacobsen/barycenter-ide/releases/download/appcast/Barycenter22-20.delta" sparkle:deltaFrom="20" length="934114" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="EfPKwLnqehDsbNP32A8GDkwjJZNHthfnqdROT0VYSlw7y+NBF+3aQucmLX/OG+IniM2AoQDYMsjqcSdBW00+Ag=="/>
+                <enclosure url="https://github.com/jojacobsen/barycenter-ide/releases/download/appcast/Barycenter22-19.delta" sparkle:deltaFrom="19" length="933958" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="BqkJ6dGQXKccDHfVpRalNRMrN6m6uXdGzIalEbfh6gNQXOb9IBLH/ngjDQFEuduh/UGFU0rq3IEEYz67lAf2Bw=="/>
+                <enclosure url="https://github.com/jojacobsen/barycenter-ide/releases/download/appcast/Barycenter22-18.delta" sparkle:deltaFrom="18" length="938474" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="dwFfJHz0pcv1vaYv8bmyV013/ABvY+/bXqK3KmLd+s04bx2KMXOYSgmNuYb8xkD4RIlFjDaVlMdpbIma9hGHDg=="/>
+                <enclosure url="https://github.com/jojacobsen/barycenter-ide/releases/download/appcast/Barycenter22-17.delta" sparkle:deltaFrom="17" length="945942" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="L40U4/VUM3UfqE3EzLJO+IBjsAd1Wvax6vxAQ613t/5qdANSalAdayzj1qy07QfRe+awXjMZlGr/wERx+oPZBA=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>0.9.0</title>
             <pubDate>Tue, 17 Nov 2026 19:25:49 +0100</pubDate>
             <sparkle:version>21</sparkle:version>
@@ -32,22 +48,6 @@
                 <enclosure url="https://github.com/jojacobsen/barycenter-ide/releases/download/appcast/Barycenter20-17.delta" sparkle:deltaFrom="17" length="234510" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="MZp5q3EkdtMidQ2WPZAKZQUrG1CaZdW7Emde4XlVoVXkEad5tVFEd4+k29qNU0YSGR1cXYYw0dZev2zXnW7NCA=="/>
                 <enclosure url="https://github.com/jojacobsen/barycenter-ide/releases/download/appcast/Barycenter20-16.delta" sparkle:deltaFrom="16" length="237118" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="lmKzP+HvCFFQeHtQmnSRa0OVdyNYpJXizXtO/gGkTv8t0WKRx5h3dAAbbl3/Q2pRSRacop+uR/fOmudDeQUlDA=="/>
                 <enclosure url="https://github.com/jojacobsen/barycenter-ide/releases/download/appcast/Barycenter20-15.delta" sparkle:deltaFrom="15" length="251962" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="5S+waABTopRdZaLy2Q2sy1rNTvI9JVzha3jxs9ywx2OsBQsA03tsfD3H1C0QPV/DLI0F/zRvKieBW3hbJNvFCA=="/>
-            </sparkle:deltas>
-        </item>
-        <item>
-            <title>0.7.1</title>
-            <pubDate>Mon, 09 Nov 2026 12:29:42 +0100</pubDate>
-            <sparkle:version>19</sparkle:version>
-            <sparkle:shortVersionString>0.7.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/jojacobsen/barycenter-ide/releases/download/appcast/Barycenter-0.7.1.dmg" length="3370874" type="application/octet-stream" sparkle:edSignature="Z7DQkCCHU9aHmymIIho1XFo3ORP8reDmgBkL84KlDEcu1FbJ4gQj4diGMkSkxUd0iImU61cZ3BubGG5LitlxAg=="/>
-            <sparkle:deltas>
-                <enclosure url="https://github.com/jojacobsen/barycenter-ide/releases/download/appcast/Barycenter19-18.delta" sparkle:deltaFrom="18" length="10722" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="cMecW3j6r/4MfW/1CPpXrc0Plijq+0aDdczQbcXa0/gK4i05EsDbByOAZiWvBXUaPUsMT0OTLMsRPxqa/WFOBw=="/>
-                <enclosure url="https://github.com/jojacobsen/barycenter-ide/releases/download/appcast/Barycenter19-17.delta" sparkle:deltaFrom="17" length="219990" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="qCkbxCGZPF5dnWUf1bi2Bmi2U5D9qsnIIBOvETLjb/3j96GUkP/EzJE41Sf5kUQqR8Fkw1QAhrOUAd2ax9edAQ=="/>
-                <enclosure url="https://github.com/jojacobsen/barycenter-ide/releases/download/appcast/Barycenter19-16.delta" sparkle:deltaFrom="16" length="227394" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="cVFbbQpTvRlQfWD+8mLH+iE/3FyYCE4j3rkTXdii0mV6ZjvNuMUTYvmgqA5D2xvicS4k97K8D53ZrJs2F6ZIBg=="/>
-                <enclosure url="https://github.com/jojacobsen/barycenter-ide/releases/download/appcast/Barycenter19-15.delta" sparkle:deltaFrom="15" length="237210" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="QWCilibcn9qydNDWhiro19KYVapFsOJpYr3XifrFi0p3bXdjvKT5IFvEzSX5bKUJB1DmJ5Zp1OXyfpC28zoZCA=="/>
-                <enclosure url="https://github.com/jojacobsen/barycenter-ide/releases/download/appcast/Barycenter19-14.delta" sparkle:deltaFrom="14" length="240422" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="9Q9Xk54oKKaZ689to87/5nfgSATLeOWv7Uv/o7gT4nzAYtsP6WJXIzXDaTzAhZK8wQjtn5IPgeFqv7ymuJ0sAg=="/>
             </sparkle:deltas>
         </item>
     </channel>
