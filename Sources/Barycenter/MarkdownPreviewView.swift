@@ -96,9 +96,28 @@ final class MarkdownPreviewView: NSView, WKNavigationDelegate, WKScriptMessageHa
     }
 
     private static func resource(_ name: String, _ ext: String) -> String {
-        guard let url = Bundle.module.url(forResource: name, withExtension: ext),
+        guard let url = AppResources.bundle?.url(forResource: name, withExtension: ext),
               let s = try? String(contentsOf: url, encoding: .utf8) else { return "" }
         return s
+    }
+}
+
+/// Barycenter's own SwiftPM resource bundle (marked.js + CSS). Never `Bundle.module`:
+/// its generated accessor only checks the .app's root and the build machine's
+/// `.build` path and calls fatalError otherwise, so the packaged app (bundles live
+/// in Contents/Resources) crashed at launch on every Mac but the one that built it.
+enum AppResources {
+    static let bundleName = "Barycenter_Barycenter.bundle"
+
+    static let bundle: Bundle? = find(in: .main)
+
+    /// Packaged app: Contents/Resources. `swift run`: next to the executable.
+    static func find(in main: Bundle) -> Bundle? {
+        let candidates = [main.resourceURL, main.bundleURL, main.executableURL?.deletingLastPathComponent()]
+        for case let url? in candidates {
+            if let b = Bundle(url: url.appendingPathComponent(bundleName)) { return b }
+        }
+        return nil
     }
 }
 
