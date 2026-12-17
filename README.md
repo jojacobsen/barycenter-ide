@@ -144,6 +144,8 @@ immediately (except the UI language, which needs a restart).
   not supported.
 - macOS 13+
 - Swift 6 / Xcode 16+ (`swift` toolchain) — only needed to build from source.
+  With newer Xcode versions the Metal compiler is a separate download, needed for
+  SwiftTerm's shaders: `xcodebuild -downloadComponent MetalToolchain`.
 - The [`claude`](https://docs.claude.com/en/docs/claude-code) CLI for Claude Code
   sessions (optional for plain shells / other agents)
 

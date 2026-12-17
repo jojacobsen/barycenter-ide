@@ -5,9 +5,11 @@ let package = Package(
     name: "Barycenter",
     platforms: [.macOS(.v13)],
     dependencies: [
-        .package(url: "https://github.com/migueldeicaza/SwiftTerm.git", exact: "1.20.0"),
-        .package(url: "https://github.com/raspu/Highlightr.git", exact: "2.3.0"),
-        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.6.0"),
+        .package(url: "https://github.com/migueldeicaza/SwiftTerm.git", exact: "1.21.0"),
+        // Vendored Highlightr 2.3.0 with a fix for SwiftPM's crashing Bundle.module lookup
+        // (see Vendor/Highlightr/BARYCENTER-PATCH.md).
+        .package(path: "Vendor/Highlightr"),
+        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.11.0"),
     ],
     targets: [
         .executableTarget(
