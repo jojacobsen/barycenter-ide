@@ -272,3 +272,22 @@
 "Signal" = "Segnale";
 "Terminal-Glocke" = "campanello del terminale";
 "Todo-Liste aktualisiert" = "lista attività aggiornata";
+
+"Beendet den Prozess und startet ihn im selben Ordner neu." = "Termina il processo e lo riavvia nella stessa cartella.";
+"Der gemerkte Eintrag und seine Übergabe werden entfernt. Die Claude-Unterhaltung selbst bleibt erhalten." = "La voce salvata e il suo passaggio di consegne verranno rimossi. La conversazione di Claude resta.";
+"Die Session wartet gerade auf eine Antwort." = "La sessione sta aspettando una risposta.";
+"Diese Session wird gleich gemerkt und geschlossen. Fasse den aktuellen Stand als kurze Übergabe zusammen (höchstens 10 Zeilen): Ziel, erledigt, offen, nächster Schritt. Nutze keine Tools, antworte nur mit der Zusammenfassung." = "Questa sessione sta per essere salvata e chiusa. Riassumi lo stato attuale come breve passaggio di consegne (al massimo 10 righe): obiettivo, fatto, aperto, prossimo passo. Non usare strumenti, rispondi solo con il riassunto.";
+"Fortsetzen" = "Riprendi";
+"GEMERKT" = "SALVATE";
+"Keine Übergabe gespeichert." = "Nessun passaggio di consegne salvato.";
+"Ohne Übergabe merken" = "Salva senza passaggio di consegne";
+"Ordner nicht gefunden" = "Cartella non trovata";
+"Stand merken & schließen" = "Salva lo stato e chiudi";
+"Um keine Rückfrage versehentlich zu beantworten, schreibt der Agent jetzt keine Übergabe. Die Unterhaltung lässt sich trotzdem später fortsetzen." = "Per non rispondere per errore a una domanda in sospeso, l’agente ora non scrive il passaggio di consegne. La conversazione si può comunque riprendere più tardi.";
+"Vergessen" = "Dimentica";
+"merkt sich den Stand …" = "salva il suo stato …";
+"Übergabe anzeigen" = "Mostra passaggio di consegne";
+"„%@“ existiert nicht mehr. Der gemerkte Eintrag bleibt erhalten." = "«%@» non esiste più. La voce salvata viene mantenuta.";
+"„%@“ vergessen?" = "Dimenticare «%@»?";
+"„Stand merken“ legt die Session unter GEMERKT ab, um sie später im selben Ordner wieder zu starten." = "«Salva lo stato» archivia la sessione in SALVATE per riavviarla più tardi nella stessa cartella.";
+"„Stand merken“ lässt den Agenten vorher eine kurze Übergabe schreiben; die Session erscheint dann unter GEMERKT und setzt genau diese Unterhaltung fort." = "«Salva lo stato» fa prima scrivere all’agente un breve passaggio di consegne; la sessione compare poi in SALVATE e riprende esattamente questa conversazione.";

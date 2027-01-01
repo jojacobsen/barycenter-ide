@@ -272,3 +272,22 @@
 "Signal" = "Señal";
 "Terminal-Glocke" = "campana del terminal";
 "Todo-Liste aktualisiert" = "lista de tareas actualizada";
+
+"Beendet den Prozess und startet ihn im selben Ordner neu." = "Termina el proceso y lo reinicia en la misma carpeta.";
+"Der gemerkte Eintrag und seine Übergabe werden entfernt. Die Claude-Unterhaltung selbst bleibt erhalten." = "Se eliminarán la entrada guardada y su traspaso. La conversación de Claude se conserva.";
+"Die Session wartet gerade auf eine Antwort." = "La sesión está esperando una respuesta ahora mismo.";
+"Diese Session wird gleich gemerkt und geschlossen. Fasse den aktuellen Stand als kurze Übergabe zusammen (höchstens 10 Zeilen): Ziel, erledigt, offen, nächster Schritt. Nutze keine Tools, antworte nur mit der Zusammenfassung." = "Esta sesión está a punto de guardarse y cerrarse. Resume el estado actual como un traspaso breve (máximo 10 líneas): objetivo, hecho, pendiente, siguiente paso. No uses herramientas; responde solo con el resumen.";
+"Fortsetzen" = "Reanudar";
+"GEMERKT" = "GUARDADAS";
+"Keine Übergabe gespeichert." = "No hay traspaso guardado.";
+"Ohne Übergabe merken" = "Guardar sin traspaso";
+"Ordner nicht gefunden" = "Carpeta no encontrada";
+"Stand merken & schließen" = "Guardar estado y cerrar";
+"Um keine Rückfrage versehentlich zu beantworten, schreibt der Agent jetzt keine Übergabe. Die Unterhaltung lässt sich trotzdem später fortsetzen." = "Para no responder por error a una pregunta pendiente, el agente no escribirá ahora un traspaso. La conversación se puede reanudar más tarde igualmente.";
+"Vergessen" = "Olvidar";
+"merkt sich den Stand …" = "guardando su estado …";
+"Übergabe anzeigen" = "Mostrar traspaso";
+"„%@“ existiert nicht mehr. Der gemerkte Eintrag bleibt erhalten." = "«%@» ya no existe. La entrada guardada se conserva.";
+"„%@“ vergessen?" = "¿Olvidar «%@»?";
+"„Stand merken“ legt die Session unter GEMERKT ab, um sie später im selben Ordner wieder zu starten." = "«Guardar estado» archiva la sesión en GUARDADAS para iniciarla de nuevo más tarde en la misma carpeta.";
+"„Stand merken“ lässt den Agenten vorher eine kurze Übergabe schreiben; die Session erscheint dann unter GEMERKT und setzt genau diese Unterhaltung fort." = "«Guardar estado» hace que el agente escriba antes un breve traspaso; la sesión aparece luego en GUARDADAS y reanuda exactamente esta conversación.";

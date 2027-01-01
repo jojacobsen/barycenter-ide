@@ -272,3 +272,22 @@
 "Signal" = "信号";
 "Terminal-Glocke" = "终端铃声";
 "Todo-Liste aktualisiert" = "已更新待办列表";
+
+"Beendet den Prozess und startet ihn im selben Ordner neu." = "结束进程并在同一文件夹中重新启动。";
+"Der gemerkte Eintrag und seine Übergabe werden entfernt. Die Claude-Unterhaltung selbst bleibt erhalten." = "将移除已记住的条目及其交接说明。Claude 对话本身会保留。";
+"Die Session wartet gerade auf eine Antwort." = "该会话当前正在等待回复。";
+"Diese Session wird gleich gemerkt und geschlossen. Fasse den aktuellen Stand als kurze Übergabe zusammen (höchstens 10 Zeilen): Ziel, erledigt, offen, nächster Schritt. Nutze keine Tools, antworte nur mit der Zusammenfassung." = "此会话即将被记住并关闭。请把当前状态总结为简短的交接说明（最多 10 行）：目标、已完成、未完成、下一步。不要使用任何工具，只回复总结。";
+"Fortsetzen" = "继续";
+"GEMERKT" = "已记住";
+"Keine Übergabe gespeichert." = "未保存交接说明。";
+"Ohne Übergabe merken" = "不写交接说明直接记住";
+"Ordner nicht gefunden" = "未找到文件夹";
+"Stand merken & schließen" = "记住状态并关闭";
+"Um keine Rückfrage versehentlich zu beantworten, schreibt der Agent jetzt keine Übergabe. Die Unterhaltung lässt sich trotzdem später fortsetzen." = "为避免误答待处理的问题，代理现在不会写交接说明。之后仍可继续这段对话。";
+"Vergessen" = "忘记";
+"merkt sich den Stand …" = "正在记住状态 …";
+"Übergabe anzeigen" = "显示交接说明";
+"„%@“ existiert nicht mehr. Der gemerkte Eintrag bleibt erhalten." = "“%@”已不存在。已记住的条目会保留。";
+"„%@“ vergessen?" = "忘记“%@”？";
+"„Stand merken“ legt die Session unter GEMERKT ab, um sie später im selben Ordner wieder zu starten." = "“记住状态”会把会话放到“已记住”下，之后可在同一文件夹中重新启动。";
+"„Stand merken“ lässt den Agenten vorher eine kurze Übergabe schreiben; die Session erscheint dann unter GEMERKT und setzt genau diese Unterhaltung fort." = "“记住状态”会先让代理写一份简短的交接说明；随后会话出现在“已记住”下，并继续这段对话。";

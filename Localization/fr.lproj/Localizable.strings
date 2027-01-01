@@ -272,3 +272,22 @@
 "Signal" = "Signal";
 "Terminal-Glocke" = "cloche du terminal";
 "Todo-Liste aktualisiert" = "liste de tâches mise à jour";
+
+"Beendet den Prozess und startet ihn im selben Ordner neu." = "Termine le processus et le relance dans le même dossier.";
+"Der gemerkte Eintrag und seine Übergabe werden entfernt. Die Claude-Unterhaltung selbst bleibt erhalten." = "L’entrée mémorisée et sa passation seront supprimées. La conversation Claude elle-même est conservée.";
+"Die Session wartet gerade auf eine Antwort." = "La session attend une réponse en ce moment.";
+"Diese Session wird gleich gemerkt und geschlossen. Fasse den aktuellen Stand als kurze Übergabe zusammen (höchstens 10 Zeilen): Ziel, erledigt, offen, nächster Schritt. Nutze keine Tools, antworte nur mit der Zusammenfassung." = "Cette session va être mémorisée puis fermée. Résume l’état actuel sous forme de courte passation (10 lignes maximum) : objectif, fait, en suspens, prochaine étape. N’utilise aucun outil, réponds uniquement avec le résumé.";
+"Fortsetzen" = "Reprendre";
+"GEMERKT" = "MÉMORISÉES";
+"Keine Übergabe gespeichert." = "Aucune passation enregistrée.";
+"Ohne Übergabe merken" = "Mémoriser sans passation";
+"Ordner nicht gefunden" = "Dossier introuvable";
+"Stand merken & schließen" = "Mémoriser l’état et fermer";
+"Um keine Rückfrage versehentlich zu beantworten, schreibt der Agent jetzt keine Übergabe. Die Unterhaltung lässt sich trotzdem später fortsetzen." = "Pour ne pas répondre par erreur à une question en attente, l’agent n’écrira pas de passation maintenant. La conversation pourra tout de même être reprise plus tard.";
+"Vergessen" = "Oublier";
+"merkt sich den Stand …" = "mémorise son état …";
+"Übergabe anzeigen" = "Afficher la passation";
+"„%@“ existiert nicht mehr. Der gemerkte Eintrag bleibt erhalten." = "« %@ » n’existe plus. L’entrée mémorisée est conservée.";
+"„%@“ vergessen?" = "Oublier « %@ » ?";
+"„Stand merken“ legt die Session unter GEMERKT ab, um sie später im selben Ordner wieder zu starten." = "« Mémoriser l’état » range la session sous MÉMORISÉES pour la relancer plus tard dans le même dossier.";
+"„Stand merken“ lässt den Agenten vorher eine kurze Übergabe schreiben; die Session erscheint dann unter GEMERKT und setzt genau diese Unterhaltung fort." = "« Mémoriser l’état » fait d’abord écrire une courte passation à l’agent ; la session apparaît ensuite sous MÉMORISÉES et reprend exactement cette conversation.";

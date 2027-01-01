@@ -33,6 +33,11 @@ see what each is doing at a glance, and get pulled in the moment one needs you.
   and restored on the next launch. **Right-click a tile's header** to rename it or
   open its per-session settings (folder / profile / Remote Control — applied by
   restarting the session, Claude with `--continue`).
+- **Remember & close**: closing a session (its **×**) offers *Remember state &
+  close*. A Claude session first writes a short handoff (goal · done · open · next
+  step), then closes and is listed under **REMEMBERED** in the sidebar — with the
+  handoff and its activity timeline. *Resume* reopens **exactly that conversation**
+  (`claude --resume`), also after restarting Barycenter.
 - **Attention routing**: a session that needs you turns 🔴 with a sound, Dock
   bounce and a macOS banner. For Claude Code this is driven by real **hooks**;
   others use a terminal-bell heuristic.
@@ -52,7 +57,8 @@ see what each is doing at a glance, and get pulled in the moment one needs you.
 - **AI Manager** (the *Control Center*): an AI manager — itself a Claude session —
   that controls Barycenter via a tiny local command (`baryctl`): list / spawn /
   send / focus / close, **read a session's `git diff`, changed files, a file's
-  content or its activity timeline**, and it maintains your shared todo list (notes / note-add / notes-set).
+  content or its activity timeline**, **remember & close / resume** sessions
+  (`park` / `parked` / `unpark`), and it maintains your shared todo list (notes / note-add / notes-set).
 - **Activity rail**: toggle **Sessions**, **Manager** and **History** (cross-repo
   git history); two tools split the panel 50/50.
 - **Shared notes / todo list** as a Markdown file with an edit/preview switch and

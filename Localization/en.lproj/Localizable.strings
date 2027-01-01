@@ -272,3 +272,22 @@
 "Signal" = "Signal";
 "Terminal-Glocke" = "terminal bell";
 "Todo-Liste aktualisiert" = "updated todo list";
+
+"Beendet den Prozess und startet ihn im selben Ordner neu." = "Ends the process and restarts it in the same folder.";
+"Der gemerkte Eintrag und seine Übergabe werden entfernt. Die Claude-Unterhaltung selbst bleibt erhalten." = "The remembered entry and its handoff will be removed. The Claude conversation itself is kept.";
+"Die Session wartet gerade auf eine Antwort." = "The session is waiting for an answer right now.";
+"Diese Session wird gleich gemerkt und geschlossen. Fasse den aktuellen Stand als kurze Übergabe zusammen (höchstens 10 Zeilen): Ziel, erledigt, offen, nächster Schritt. Nutze keine Tools, antworte nur mit der Zusammenfassung." = "This session is about to be remembered and closed. Summarize the current state as a short handoff (at most 10 lines): goal, done, open, next step. Use no tools, reply with the summary only.";
+"Fortsetzen" = "Resume";
+"GEMERKT" = "REMEMBERED";
+"Keine Übergabe gespeichert." = "No handoff saved.";
+"Ohne Übergabe merken" = "Remember without handoff";
+"Ordner nicht gefunden" = "Folder not found";
+"Stand merken & schließen" = "Remember state & close";
+"Um keine Rückfrage versehentlich zu beantworten, schreibt der Agent jetzt keine Übergabe. Die Unterhaltung lässt sich trotzdem später fortsetzen." = "So that no pending question gets answered by accident, the agent won't write a handoff now. The conversation can still be resumed later.";
+"Vergessen" = "Forget";
+"merkt sich den Stand …" = "saving its state …";
+"Übergabe anzeigen" = "Show handoff";
+"„%@“ existiert nicht mehr. Der gemerkte Eintrag bleibt erhalten." = "“%@” no longer exists. The remembered entry is kept.";
+"„%@“ vergessen?" = "Forget “%@”?";
+"„Stand merken“ legt die Session unter GEMERKT ab, um sie später im selben Ordner wieder zu starten." = "“Remember state” files the session under REMEMBERED so you can start it again later in the same folder.";
+"„Stand merken“ lässt den Agenten vorher eine kurze Übergabe schreiben; die Session erscheint dann unter GEMERKT und setzt genau diese Unterhaltung fort." = "“Remember state” has the agent write a short handoff first; the session then appears under REMEMBERED and resumes exactly this conversation.";
