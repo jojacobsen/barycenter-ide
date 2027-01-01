@@ -325,6 +325,9 @@ final class SessionTileView: NSView, NSTextViewDelegate, NSGestureRecognizerDele
             m.addItem(NSMenuItem(title: L("Session-Einstellungen…"), action: #selector(editSessionSettings), keyEquivalent: ""))
         }
         m.addItem(.separator())
+        if !session.isManager, session.status != .done, !session.isParking {
+            m.addItem(NSMenuItem(title: L("Stand merken & schließen"), action: #selector(parkSession), keyEquivalent: ""))
+        }
         m.addItem(NSMenuItem(title: L("Session schließen"), action: #selector(onClose), keyEquivalent: ""))
         for it in m.items where it.action != nil { it.target = self }
         return m
@@ -345,6 +348,10 @@ final class SessionTileView: NSView, NSTextViewDelegate, NSGestureRecognizerDele
         } else if alert.runModal() == .alertFirstButtonReturn {
             apply()
         }
+    }
+
+    @objc private func parkSession() {
+        SessionManager.shared.requestPark(session.id, window: window)
     }
 
     @objc private func editSessionSettings() {

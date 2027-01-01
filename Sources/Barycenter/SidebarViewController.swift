@@ -72,6 +72,7 @@ final class SidebarViewController: NSViewController, NSTableViewDataSource, NSTa
         NotificationCenter.default.addObserver(self, selector: #selector(reload), name: .sessionsChanged, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(reloadSelection), name: .selectionChanged, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(reload), name: .agentsUpdated, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(reload), name: .parkedChanged, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(onSettingsChanged), name: .settingsChanged, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(onNotesChanged), name: .notesChanged, object: nil)
 
@@ -147,10 +148,10 @@ final class SidebarViewController: NSViewController, NSTableViewDataSource, NSTa
         tableView.addTableColumn(NSTableColumn(identifier: .init("session")))
 
         let menu = NSMenu()
-        let closeItem = NSMenuItem(title: L("Session schließen"), action: #selector(closeClickedRow), keyEquivalent: "")
-        closeItem.target = self
-        menu.addItem(closeItem)
+        menu.delegate = self   // items depend on the clicked row (running vs. parked)
         tableView.menu = menu
+        tableView.doubleAction = #selector(doubleClickedRow)
+        tableView.target = self
 
         let scroll = NSScrollView()
         scroll.documentView = tableView
@@ -450,10 +451,111 @@ final class SidebarViewController: NSViewController, NSTableViewDataSource, NSTa
 
     // MARK: Data source / delegate
 
-    func numberOfRows(in tableView: NSTableView) -> Int { SessionManager.shared.workerSessions.count }
+    // Rows: the running worker sessions, then (if any) a "GEMERKT" header and the parked ones.
+    private enum Row { case session(Session), parkedHeader, parked(ParkedSession) }
+
+    private func row(at index: Int) -> Row? {
+        let workers = SessionManager.shared.workerSessions
+        if index < workers.count { return .session(workers[index]) }
+        let parked = ParkedStore.shared.items
+        guard !parked.isEmpty else { return nil }
+        if index == workers.count { return .parkedHeader }
+        let i = index - workers.count - 1
+        return i < parked.count ? .parked(parked[i]) : nil
+    }
+
+    func numberOfRows(in tableView: NSTableView) -> Int {
+        let parked = ParkedStore.shared.items.count
+        return SessionManager.shared.workerSessions.count + (parked > 0 ? parked + 1 : 0)
+    }
+
+    func tableView(_ tableView: NSTableView, heightOfRow row: Int) -> CGFloat {
+        if case .parkedHeader = self.row(at: row) { return 30 }
+        return 50
+    }
+
+    func tableView(_ tableView: NSTableView, isGroupRow row: Int) -> Bool {
+        if case .parkedHeader = self.row(at: row) { return true }
+        return false
+    }
+
+    func tableView(_ tableView: NSTableView, shouldSelectRow row: Int) -> Bool {
+        if case .session = self.row(at: row) { return true }
+        return false   // parked rows open on double-click / their button, not on selection
+    }
 
     func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView? {
-        let s = SessionManager.shared.workerSessions[row]
+        switch self.row(at: row) {
+        case .parkedHeader: return parkedHeaderCell()
+        case .parked(let p): return parkedCell(p)
+        case .session(let s): return sessionCell(s)
+        case nil: return nil
+        }
+    }
+
+    private func parkedHeaderCell() -> NSView {
+        let cell = NSTableCellView()
+        let label = NSTextField(labelWithString: L("GEMERKT"))
+        label.font = .systemFont(ofSize: 11, weight: .semibold)
+        label.textColor = .secondaryLabelColor
+        label.translatesAutoresizingMaskIntoConstraints = false
+        cell.addSubview(label)
+        NSLayoutConstraint.activate([
+            label.leadingAnchor.constraint(equalTo: cell.leadingAnchor, constant: 10),
+            label.bottomAnchor.constraint(equalTo: cell.bottomAnchor, constant: -4),
+        ])
+        return cell
+    }
+
+    private func parkedCell(_ p: ParkedSession) -> NSView {
+        let cell = NSTableCellView()
+        let name = NSTextField(labelWithString: p.title)
+        name.font = .systemFont(ofSize: 13, weight: .medium)
+        name.textColor = .secondaryLabelColor
+        name.lineBreakMode = .byTruncatingTail
+        let firstLine = p.summary?.split(whereSeparator: \.isNewline)
+            .map { $0.trimmingCharacters(in: .whitespaces) }.first { !$0.isEmpty }
+        let sub = NSTextField(labelWithString: shortRelTime(p.parkedAt) + (firstLine.map { "  ·  " + $0 } ?? ""))
+        sub.font = .systemFont(ofSize: 10)
+        sub.textColor = .tertiaryLabelColor
+        sub.lineBreakMode = .byTruncatingTail
+        let resume = NSButton(title: L("Fortsetzen"), target: self, action: #selector(resumeParked(_:)))
+        resume.bezelStyle = .rounded
+        resume.controlSize = .small
+        resume.identifier = NSUserInterfaceItemIdentifier(p.id.uuidString)
+        resume.setContentHuggingPriority(.required, for: .horizontal)
+        for v in [name, sub, resume] { v.translatesAutoresizingMaskIntoConstraints = false; cell.addSubview(v) }
+        NSLayoutConstraint.activate([
+            name.leadingAnchor.constraint(equalTo: cell.leadingAnchor, constant: 10),
+            name.topAnchor.constraint(equalTo: cell.topAnchor, constant: 7),
+            name.trailingAnchor.constraint(lessThanOrEqualTo: resume.leadingAnchor, constant: -6),
+            sub.leadingAnchor.constraint(equalTo: cell.leadingAnchor, constant: 10),
+            sub.topAnchor.constraint(equalTo: name.bottomAnchor, constant: 4),
+            sub.trailingAnchor.constraint(lessThanOrEqualTo: resume.leadingAnchor, constant: -6),
+            resume.trailingAnchor.constraint(equalTo: cell.trailingAnchor, constant: -8),
+            resume.centerYAnchor.constraint(equalTo: cell.centerYAnchor),
+        ])
+        cell.toolTip = [p.title, prettyFolder(p.cwd), p.summary].compactMap { $0 }.joined(separator: "\n\n")
+        return cell
+    }
+
+    private func prettyFolder(_ path: String) -> String {
+        let home = FileManager.default.homeDirectoryForCurrentUser.path
+        return path.hasPrefix(home) ? "~" + path.dropFirst(home.count) : path
+    }
+
+    @objc private func resumeParked(_ sender: NSButton) {
+        guard let raw = sender.identifier?.rawValue, let id = UUID(uuidString: raw) else { return }
+        SessionManager.shared.unpark(id, window: view.window)
+    }
+
+    @objc private func doubleClickedRow() {
+        if case .parked(let p) = row(at: tableView.clickedRow) {
+            SessionManager.shared.unpark(p.id, window: view.window)
+        }
+    }
+
+    private func sessionCell(_ s: Session) -> NSView {
         let cell = NSTableCellView()
 
         let name = NSTextField(labelWithString: s.title)
@@ -510,9 +612,56 @@ final class SidebarViewController: NSViewController, NSTableViewDataSource, NSTa
     }
 
     @objc private func closeClickedRow() {
-        let row = tableView.clickedRow
-        guard row >= 0, row < SessionManager.shared.workerSessions.count else { return }
-        SessionManager.shared.requestClose(SessionManager.shared.workerSessions[row].id, window: view.window)
+        guard case .session(let s) = row(at: tableView.clickedRow) else { return }
+        SessionManager.shared.requestClose(s.id, window: view.window)
+    }
+
+    @objc private func resumeClickedRow() {
+        guard case .parked(let p) = row(at: tableView.clickedRow) else { return }
+        SessionManager.shared.unpark(p.id, window: view.window)
+    }
+
+    @objc private func forgetClickedRow() {
+        guard case .parked(let p) = row(at: tableView.clickedRow) else { return }
+        let alert = NSAlert()
+        alert.messageText = String(format: L("„%@“ vergessen?"), p.title)
+        alert.informativeText = L("Der gemerkte Eintrag und seine Übergabe werden entfernt. Die Claude-Unterhaltung selbst bleibt erhalten.")
+        alert.addButton(withTitle: L("Vergessen"))
+        alert.addButton(withTitle: L("Abbrechen"))
+        if alert.runModal() == .alertFirstButtonReturn { ParkedStore.shared.remove(p.id) }
+    }
+
+    @objc private func showSummaryClickedRow() {
+        guard case .parked(let p) = row(at: tableView.clickedRow) else { return }
+        let alert = NSAlert()
+        alert.messageText = p.title
+        alert.informativeText = p.summary ?? L("Keine Übergabe gespeichert.")
+        alert.addButton(withTitle: L("Fortsetzen"))
+        alert.addButton(withTitle: L("Schließen"))
+        if alert.runModal() == .alertFirstButtonReturn { SessionManager.shared.unpark(p.id, window: view.window) }
+    }
+}
+
+extension SidebarViewController: NSMenuDelegate {
+    /// The list's context menu: close for a running session; resume/summary/forget for a parked one.
+    func menuNeedsUpdate(_ menu: NSMenu) {
+        menu.removeAllItems()
+        func add(_ title: String, _ action: Selector) {
+            let item = NSMenuItem(title: title, action: action, keyEquivalent: "")
+            item.target = self
+            menu.addItem(item)
+        }
+        switch row(at: tableView.clickedRow) {
+        case .session:
+            add(L("Session schließen"), #selector(closeClickedRow))
+        case .parked:
+            add(L("Fortsetzen"), #selector(resumeClickedRow))
+            add(L("Übergabe anzeigen"), #selector(showSummaryClickedRow))
+            menu.addItem(.separator())
+            add(L("Vergessen"), #selector(forgetClickedRow))
+        default:
+            break
+        }
     }
 }
 

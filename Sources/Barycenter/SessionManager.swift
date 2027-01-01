@@ -296,6 +296,11 @@ final class SessionManager {
               -> the session's activity timeline, newest first (default 50 entries): prompts,
                  tool calls (Bash commands, edited files, …), waiting/done. The quickest way to
                  see what a session did since you last looked. Alternatively --id <uuid>.
+          \(ctl) park --title <name> [--no-summary]
+              -> "remember & close": the session writes a short handoff, then closes and is
+                 listed under GEMERKT; Claude resumes exactly that conversation later.
+          \(ctl) parked                   -> the remembered sessions, each with its handoff summary.
+          \(ctl) unpark --title <name>    -> reopen a remembered session where it left off.
           \(ctl) notes                    -> reads the global todo/notes list (Markdown).
           \(ctl) note-add --text "<todo>" -> appends a new todo (- [ ] …) to the list.
           \(ctl) notes-set --text "<md>"  -> replaces the whole list (Markdown, checkboxes - [ ]/- [x]).
@@ -322,22 +327,59 @@ final class SessionManager {
         let needsConfirm = (s.status == .running) || !s.notes.isEmpty
         guard needsConfirm else { remove(id); return }
 
+        // A running worker can also be "remembered": closed now, reopened later where it left off.
+        let canPark = !s.isManager && s.status != .done && !s.isParking
         let alert = NSAlert()
         alert.messageText = String(format: L("Session %@ schließen?"), s.title)
         var info = L("Der laufende Prozess wird beendet.")
         if !s.notes.isEmpty { info += " " + L("Die Notizen dieser Session gehen verloren.") }
-        info += " " + L("Ist alles gespeichert?")
+        if canPark {
+            info += " " + (s.launchCommand == "claude"
+                ? L("„Stand merken“ lässt den Agenten vorher eine kurze Übergabe schreiben; die Session erscheint dann unter GEMERKT und setzt genau diese Unterhaltung fort.")
+                : L("„Stand merken“ legt die Session unter GEMERKT ab, um sie später im selben Ordner wieder zu starten."))
+        } else {
+            info += " " + L("Ist alles gespeichert?")
+        }
         alert.informativeText = info
         alert.alertStyle = .warning
+        if canPark { alert.addButton(withTitle: L("Stand merken & schließen")) }
         alert.addButton(withTitle: L("Schließen"))
         alert.addButton(withTitle: L("Abbrechen"))
 
-        if let win = window ?? NSApp.keyWindow {
-            alert.beginSheetModal(for: win) { [weak self] resp in
-                if resp == .alertFirstButtonReturn { self?.remove(id) }
+        let handle: (NSApplication.ModalResponse) -> Void = { [weak self] resp in
+            guard let self else { return }
+            let idx = resp.rawValue - NSApplication.ModalResponse.alertFirstButtonReturn.rawValue
+            switch (canPark, idx) {
+            case (true, 0):         self.requestPark(id, window: window)
+            case (true, 1), (false, 0): self.remove(id)
+            default:                break
             }
-        } else if alert.runModal() == .alertFirstButtonReturn {
-            remove(id)
+        }
+        if let win = window ?? NSApp.keyWindow {
+            alert.beginSheetModal(for: win, completionHandler: handle)
+        } else {
+            handle(alert.runModal())
+        }
+    }
+
+    /// Park, but never type the handoff prompt into a pending permission prompt —
+    /// the text would be taken as an answer there. Offer parking without summary.
+    func requestPark(_ id: UUID, window: NSWindow?) {
+        guard let s = sessions.first(where: { $0.id == id }) else { return }
+        let blocked = s.launchCommand == "claude" && AgentsMonitor.shared.info(forPID: s.pid)?.status == "waiting"
+        guard blocked else { park(id); return }
+        let alert = NSAlert()
+        alert.messageText = L("Die Session wartet gerade auf eine Antwort.")
+        alert.informativeText = L("Um keine Rückfrage versehentlich zu beantworten, schreibt der Agent jetzt keine Übergabe. Die Unterhaltung lässt sich trotzdem später fortsetzen.")
+        alert.addButton(withTitle: L("Ohne Übergabe merken"))
+        alert.addButton(withTitle: L("Abbrechen"))
+        let go: (NSApplication.ModalResponse) -> Void = { [weak self] resp in
+            if resp == .alertFirstButtonReturn { self?.park(id, askForSummary: false) }
+        }
+        // The first sheet is still closing; show this one right after.
+        DispatchQueue.main.async {
+            if let win = window ?? NSApp.keyWindow { alert.beginSheetModal(for: win, completionHandler: go) }
+            else { go(alert.runModal()) }
         }
     }
 

@@ -52,6 +52,7 @@ final class Session: NSObject, LocalProcessTerminalViewDelegate {
     var exitCode: Int32?              // process exit status (nil while running / unknown)
     var notes = ""                    // scratchpad, stays until closed
     var statusFilePath: String?       // Claude statusLine JSON (model/cost/context)
+    var isParking = false             // writing its handoff before "remember & close"
     let terminalView: BarycenterTerminalView
 
     /// PID of the child process (= Claude PID thanks to exec) — for matching with `claude agents --json`.
@@ -145,6 +146,7 @@ final class Session: NSObject, LocalProcessTerminalViewDelegate {
     var displayState: DisplayState {
         // A finished process wins over any stale live info.
         if status == .done { return DisplayState(text: L("beendet"), color: .systemGray, needsYou: false) }
+        if isParking { return DisplayState(text: L("merkt sich den Stand …"), color: .systemPurple, needsYou: false) }
 
         // Claude with live status from `claude agents --json`.
         if launchCommand == "claude", let a = AgentsMonitor.shared.info(forPID: pid) {

@@ -272,3 +272,22 @@
 "Signal" = "シグナル";
 "Terminal-Glocke" = "ターミナルベル";
 "Todo-Liste aktualisiert" = "Todo リストを更新";
+
+"Beendet den Prozess und startet ihn im selben Ordner neu." = "プロセスを終了し、同じフォルダで再起動します。";
+"Der gemerkte Eintrag und seine Übergabe werden entfernt. Die Claude-Unterhaltung selbst bleibt erhalten." = "保存した項目と引き継ぎメモが削除されます。Claude の会話自体は残ります。";
+"Die Session wartet gerade auf eine Antwort." = "このセッションは現在、回答を待っています。";
+"Diese Session wird gleich gemerkt und geschlossen. Fasse den aktuellen Stand als kurze Übergabe zusammen (höchstens 10 Zeilen): Ziel, erledigt, offen, nächster Schritt. Nutze keine Tools, antworte nur mit der Zusammenfassung." = "このセッションはまもなく保存されて閉じられます。現在の状況を短い引き継ぎメモ（最大10行）にまとめてください：目的、完了、未完了、次のステップ。ツールは使わず、要約だけを返してください。";
+"Fortsetzen" = "再開";
+"GEMERKT" = "保存済み";
+"Keine Übergabe gespeichert." = "引き継ぎメモは保存されていません。";
+"Ohne Übergabe merken" = "引き継ぎなしで保存";
+"Ordner nicht gefunden" = "フォルダが見つかりません";
+"Stand merken & schließen" = "状態を保存して閉じる";
+"Um keine Rückfrage versehentlich zu beantworten, schreibt der Agent jetzt keine Übergabe. Die Unterhaltung lässt sich trotzdem später fortsetzen." = "保留中の質問に誤って答えないよう、エージェントは今は引き継ぎメモを書きません。会話は後で再開できます。";
+"Vergessen" = "削除";
+"merkt sich den Stand …" = "状態を保存中 …";
+"Übergabe anzeigen" = "引き継ぎメモを表示";
+"„%@“ existiert nicht mehr. Der gemerkte Eintrag bleibt erhalten." = "「%@」はもう存在しません。保存した項目は残ります。";
+"„%@“ vergessen?" = "「%@」を削除しますか？";
+"„Stand merken“ legt die Session unter GEMERKT ab, um sie später im selben Ordner wieder zu starten." = "「状態を保存」はセッションを「保存済み」に置き、後で同じフォルダで再び起動できるようにします。";
+"„Stand merken“ lässt den Agenten vorher eine kurze Übergabe schreiben; die Session erscheint dann unter GEMERKT und setzt genau diese Unterhaltung fort." = "「状態を保存」はまずエージェントに短い引き継ぎメモを書かせます。その後セッションは「保存済み」に表示され、この会話をそのまま再開します。";
